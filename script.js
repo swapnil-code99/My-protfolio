@@ -1,4 +1,5 @@
 document.addEventListener("DOMContentLoaded", function () {
+
   const portfolioStyle = document.createElement("style");
   portfolioStyle.textContent = `
     .pf-section {
@@ -132,6 +133,7 @@ document.addEventListener("DOMContentLoaded", function () {
   `;
   document.head.appendChild(portfolioStyle);
 
+  
   function showNotice(message) {
     const oldToast = document.querySelector(".pf-toast");
     if (oldToast) oldToast.remove();
@@ -146,12 +148,11 @@ document.addEventListener("DOMContentLoaded", function () {
     }, 3500);
   }
 
- 
   const portfolioData = {
     name: "Swapnil Portfolio",
     roles: ["Web Developer", "UI/UX Designer", "Frontend Creator", "Freelancer"],
     about:
-      "My name is Swapnil, and I’m a student. I’m also a web developer who creates modern, fast, and user-friendly websites and interactive portfolios.",
+      "My name is Swapnil, and I'm a student. I'm also a web developer who creates modern, fast, and user-friendly websites and interactive portfolios.",
     skills: [
       "HTML5",
       "CSS3",
@@ -172,20 +173,49 @@ document.addEventListener("DOMContentLoaded", function () {
         tech: "JavaScript • CSS Grid"
       },
       {
-        title: "Interactive Form & Dashboard",
+        title: "Interactive Contact & Dashboard",
         desc: "An input validation and LocalStorage data-saving system.",
         tech: "JS • LocalStorage"
       }
     ],
     socialLinks: [
-      { label: "GitHub", url: "https://github.com/swapnil-code99" },
-      { label: "LinkedIn", url: "https://linkedin.com" },
-      { label: "Facebook", url: "https://facebook.com" },
-      { label: "YouTube", url: "https://youtube.com" }
+      { label: "GitHub", url: "https://github.com/swapnil-code99" }
     ]
   };
 
   
+  const formBox = document.querySelector(".form");
+  if (formBox) {
+    const heading = formBox.querySelector("h2");
+    if (heading) heading.textContent = "Contact Me";
+
+    const emailField = formBox.querySelector('input[type="email"]');
+    if (emailField) emailField.setAttribute("placeholder", "Enter your email");
+
+    const passField = formBox.querySelector('input[type="password"]');
+    if (passField) {
+      const msgInput = document.createElement("input");
+      msgInput.type = "text";
+      msgInput.id = "pf-message-input";
+      msgInput.placeholder = "Write your message...";
+      msgInput.style.cssText = passField.style.cssText;
+      passField.replaceWith(msgInput);
+    }
+
+    const btnAnchor = formBox.querySelector(".btnn a");
+    const submitBtnEl = formBox.querySelector(".btnn");
+    if (btnAnchor) {
+      btnAnchor.textContent = "Send Message";
+    } else if (submitBtnEl) {
+      submitBtnEl.textContent = "Send Message";
+    }
+
+    const extraTexts = formBox.querySelectorAll(".link, .liw");
+    extraTexts.forEach((el) => {
+      el.style.display = "none";
+    });
+  }
+
   const mainContainer = document.querySelector(".main") || document.body;
   const currentYear = new Date().getFullYear();
 
@@ -297,6 +327,7 @@ document.addEventListener("DOMContentLoaded", function () {
     typeEffect();
   }
 
+  
   const menuItems = document.querySelectorAll(".menu ul li a");
   menuItems.forEach((link) => {
     link.addEventListener("click", function (e) {
@@ -307,9 +338,9 @@ document.addEventListener("DOMContentLoaded", function () {
         window.scrollTo({ top: 0, behavior: "smooth" });
       } else if (label === "ABOUT") {
         document.getElementById("pf-about")?.scrollIntoView({ behavior: "smooth" });
-      } else if (label === "SERVICE" || label === "SKILLS") {
+      } else if (label === "SERVICE" || label === "SKILLS" || label === "SKILL") {
         document.getElementById("pf-skills")?.scrollIntoView({ behavior: "smooth" });
-      } else if (label === "DESIGN" || label === "PROJECTS") {
+      } else if (label === "DESIGN" || label === "PROJECTS" || label === "PROJECT") {
         document.getElementById("pf-projects")?.scrollIntoView({ behavior: "smooth" });
       } else if (label === "CONTACT") {
         const emailField = document.querySelector('input[type="email"]');
@@ -321,7 +352,7 @@ document.addEventListener("DOMContentLoaded", function () {
     });
   });
 
-
+  
   const searchInput = document.querySelector(".srch");
   const searchBtn = document.querySelector(".btn");
   const projectListEl = document.getElementById("pf-project-list");
@@ -329,7 +360,7 @@ document.addEventListener("DOMContentLoaded", function () {
   function renderProjects(list) {
     if (!projectListEl) return;
     if (list.length === 0) {
-      projectListEl.innerHTML = `<p style="color: #ffb366;">কোনো প্রজেক্ট মেলেনি। অন্য কিওয়ার্ড দিয়ে খুঁজুন।</p>`;
+      projectListEl.innerHTML = `<p style="color: #ffb366;"></p>`;
       return;
     }
     projectListEl.innerHTML = list
@@ -378,7 +409,7 @@ document.addEventListener("DOMContentLoaded", function () {
     });
   }
 
-  
+
   const joinBtn = document.querySelector(".cn");
   if (joinBtn) {
     joinBtn.addEventListener("click", function (e) {
@@ -388,16 +419,16 @@ document.addEventListener("DOMContentLoaded", function () {
     });
   }
 
-  // ৯. ফর্ম ভ্যালিডেশন ও LocalStorage এ সেভ
+  
   const submitBtn = document.querySelector(".btnn");
   const emailInput = document.querySelector('input[type="email"]');
-  const passwordInput = document.querySelector('input[type="password"]');
 
   if (submitBtn) {
     submitBtn.addEventListener("click", function (e) {
       e.preventDefault();
+      const msgInput = document.getElementById("pf-message-input");
       const emailVal = emailInput ? emailInput.value.trim() : "";
-      const passVal = passwordInput ? passwordInput.value.trim() : "";
+      const msgVal = msgInput ? msgInput.value.trim() : "";
 
       if (!emailVal) {
         showNotice("দয়া করে আপনার ইমেইল লিখুন!");
@@ -412,19 +443,23 @@ document.addEventListener("DOMContentLoaded", function () {
         return;
       }
 
-      if (passwordInput && passVal.length > 0 && passVal.length < 6) {
-        showNotice("পাসওয়ার্ড কমপক্ষে ৬ অক্ষরের হতে হবে।");
-        passwordInput.focus();
+      if (!msgVal) {
+        showNotice("দয়া করে আপনার মেসেজ লিখুন!");
+        msgInput?.focus();
         return;
       }
 
-      const saved = JSON.parse(localStorage.getItem("myPortfolioUsers") || "[]");
-      saved.push({ email: emailVal, date: new Date().toLocaleString() });
-      localStorage.setItem("myPortfolioUsers", JSON.stringify(saved));
+      const messages = JSON.parse(localStorage.getItem("myPortfolioMessages") || "[]");
+      messages.push({
+        email: emailVal,
+        message: msgVal,
+        date: new Date().toLocaleString()
+      });
+      localStorage.setItem("myPortfolioMessages", JSON.stringify(messages));
 
-      showNotice(`সফল হয়েছে! ${emailVal} সেভ করা হয়েছে।`);
+      showNotice("ধন্যবাদ! আপনার মেসেজটি সেভ করা হয়েছে।");
       if (emailInput) emailInput.value = "";
-      if (passwordInput) passwordInput.value = "";
+      if (msgInput) msgInput.value = "";
     });
   }
 });
