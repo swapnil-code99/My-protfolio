@@ -463,3 +463,85 @@ document.addEventListener("DOMContentLoaded", function () {
     });
   }
 });
+document.addEventListener("DOMContentLoaded", () => {
+  const newProjectSection = document.getElementById("project");
+  document.querySelectorAll("section, div").forEach((el) => {
+    if (el !== newProjectSection && !el.contains(newProjectSection)) {
+      const heading = el.querySelector("h1, h2, h3");
+      if (heading && heading.textContent.trim().toLowerCase() === "my projects") {
+        el.style.display = "none";
+      }
+    }
+  });
+});
+window.addEventListener("load", () => {
+  setTimeout(() => {
+    const projectBox = document.getElementById("project");
+    if (!projectBox) return;
+
+    const allElements = Array.from(document.querySelectorAll("body *"));
+    const footerBox = allElements.find(
+      (el) =>
+        el !== projectBox &&
+        !el.contains(projectBox) &&
+        !projectBox.contains(el) &&
+        el.textContent &&
+        el.textContent.includes("Swapnil Portfolio") &&
+        el.textContent.includes("GitHub") &&
+        el.offsetHeight > 30 &&
+        el.offsetHeight < 220
+    );
+
+    if (footerBox) {
+      footerBox.style.setProperty("position", "relative", "important");
+      footerBox.style.setProperty("top", "auto", "important");
+      footerBox.style.setProperty("bottom", "auto", "important");
+      footerBox.style.setProperty("left", "auto", "important");
+      footerBox.style.setProperty("right", "auto", "important");
+      footerBox.style.setProperty("margin", "35px auto 20px auto", "important");
+      footerBox.style.setProperty("z-index", "1", "important");
+    }
+
+    projectBox.style.setProperty("position", "relative", "important");
+    projectBox.style.setProperty("z-index", "2", "important");
+    projectBox.style.setProperty("margin", "25px auto 35px auto", "important");
+  }, 150);
+});
+window.addEventListener("load", () => {
+  const fixFooterAfterProjects = () => {
+    const projectSec = document.getElementById("project");
+    if (!projectSec) return;
+
+    const candidates = Array.from(document.querySelectorAll("footer, section, div, aside"));
+    const footerEl = candidates.find((el) => {
+      if (el === document.body || el === document.documentElement) return false;
+      if (el === projectSec || el.contains(projectSec) || projectSec.contains(el)) return false;
+      const text = (el.textContent || "").trim();
+      const hasFooterText = text.includes("Swapnil Portfolio") && text.includes("GitHub");
+      const h = el.getBoundingClientRect().height;
+      return hasFooterText && h > 25 && h < 260;
+    });
+
+    if (footerEl) {
+      projectSec.insertAdjacentElement("afterend", footerEl);
+      footerEl.style.setProperty("position", "relative", "important");
+      footerEl.style.setProperty("top", "auto", "important");
+      footerEl.style.setProperty("bottom", "auto", "important");
+      footerEl.style.setProperty("left", "auto", "important");
+      footerEl.style.setProperty("right", "auto", "important");
+      footerEl.style.setProperty("transform", "none", "important");
+      footerEl.style.setProperty("margin", "30px auto 30px auto", "important");
+      footerEl.style.setProperty("z-index", "1", "important");
+    }
+
+    projectSec.style.setProperty("position", "relative", "important");
+    projectSec.style.setProperty("top", "auto", "important");
+    projectSec.style.setProperty("transform", "none", "important");
+    projectSec.style.setProperty("margin", "25px auto 30px auto", "important");
+    projectSec.style.setProperty("z-index", "5", "important");
+  };
+
+  fixFooterAfterProjects();
+  setTimeout(fixFooterAfterProjects, 200);
+  setTimeout(fixFooterAfterProjects, 800);
+});
