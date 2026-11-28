@@ -464,66 +464,135 @@ document.addEventListener("DOMContentLoaded", function () {
   }
 });
 document.addEventListener("DOMContentLoaded", () => {
-  const newProjectSection = document.getElementById("project");
-  document.querySelectorAll("section, div").forEach((el) => {
-    if (el !== newProjectSection && !el.contains(newProjectSection)) {
-      const heading = el.querySelector("h1, h2, h3");
-      if (heading && heading.textContent.trim().toLowerCase() === "my projects") {
-        el.style.display = "none";
+  const mainProjectSection = document.getElementById("project");
+
+  
+  const hideDuplicateProjects = () => {
+    const allEls = Array.from(document.querySelectorAll("section, div, article"));
+    allEls.forEach((el) => {
+      if (!mainProjectSection) return;
+      if (el === mainProjectSection || mainProjectSection.contains(el)) return;
+
+      const txt = (el.textContent || "").toLowerCase();
+      const isOldGeneratedBlock =
+        txt.includes("modern portfolio website") ||
+        txt.includes("e-commerce product showcase") ||
+        txt.includes("interactive contact & dashboard");
+
+      if (isOldGeneratedBlock) {
+        const cardParent =
+          el.closest("section, div") &&
+          !el.closest("section, div").contains(mainProjectSection) &&
+          el.closest("section, div") !== document.body
+            ? el.closest("section, div")
+            : el;
+        if (cardParent && cardParent !== mainProjectSection) {
+          cardParent.style.setProperty("display", "none", "important");
+        }
       }
+    });
+  };
+
+  
+  const styleMainProjectSection = () => {
+    if (!mainProjectSection) return;
+
+    const referenceCard = Array.from(document.querySelectorAll("section, div")).find((el) => {
+      if (el === mainProjectSection || el.contains(mainProjectSection)) return false;
+      const t = (el.textContent || "").toLowerCase();
+      return t.includes("about me") && el.getBoundingClientRect().width > 500;
+    });
+
+    const targetWidth = referenceCard
+      ? Math.round(referenceCard.getBoundingClientRect().width) + "px"
+      : "min(1140px, 90vw)";
+
+    mainProjectSection.style.setProperty("display", "block", "important");
+    mainProjectSection.style.setProperty("visibility", "visible", "important");
+    mainProjectSection.style.setProperty("opacity", "1", "important");
+    mainProjectSection.style.setProperty("position", "relative", "important");
+    mainProjectSection.style.setProperty("top", "auto", "important");
+    mainProjectSection.style.setProperty("left", "auto", "important");
+    mainProjectSection.style.setProperty("right", "auto", "important");
+    mainProjectSection.style.setProperty("transform", "none", "important");
+    mainProjectSection.style.setProperty("width", targetWidth, "important");
+    mainProjectSection.style.setProperty("max-width", "92vw", "important");
+    mainProjectSection.style.setProperty("margin", "30px auto", "important");
+    mainProjectSection.style.setProperty("padding", "28px 32px", "important");
+    mainProjectSection.style.setProperty("background", "#1b1b1b", "important");
+    mainProjectSection.style.setProperty("border-radius", "16px", "important");
+    mainProjectSection.style.setProperty("border-top", "3px solid #ff7200", "important");
+    mainProjectSection.style.setProperty("box-sizing", "border-box", "important");
+    mainProjectSection.style.setProperty("color", "#ffffff", "important");
+    mainProjectSection.style.setProperty("z-index", "5", "important");
+
+    const heading = mainProjectSection.querySelector("h2");
+    if (heading) {
+      heading.style.setProperty("color", "#ff7200", "important");
+      heading.style.setProperty("margin", "0 0 18px 0", "important");
+      heading.style.setProperty("padding-bottom", "10px", "important");
+      heading.style.setProperty("border-bottom", "1px solid rgba(255, 114, 0, 0.35)", "important");
+      heading.style.setProperty("font-size", "28px", "important");
     }
-  });
-});
-window.addEventListener("load", () => {
-  setTimeout(() => {
-    const projectBox = document.getElementById("project");
-    if (!projectBox) return;
 
-    const allElements = Array.from(document.querySelectorAll("body *"));
-    const footerBox = allElements.find(
-      (el) =>
-        el !== projectBox &&
-        !el.contains(projectBox) &&
-        !projectBox.contains(el) &&
-        el.textContent &&
-        el.textContent.includes("Swapnil Portfolio") &&
-        el.textContent.includes("GitHub") &&
-        el.offsetHeight > 30 &&
-        el.offsetHeight < 220
-    );
-
-    if (footerBox) {
-      footerBox.style.setProperty("position", "relative", "important");
-      footerBox.style.setProperty("top", "auto", "important");
-      footerBox.style.setProperty("bottom", "auto", "important");
-      footerBox.style.setProperty("left", "auto", "important");
-      footerBox.style.setProperty("right", "auto", "important");
-      footerBox.style.setProperty("margin", "35px auto 20px auto", "important");
-      footerBox.style.setProperty("z-index", "1", "important");
+    const projectItem = mainProjectSection.querySelector(".project-item");
+    if (projectItem) {
+      projectItem.style.setProperty("background", "#141414", "important");
+      projectItem.style.setProperty("border", "1px solid rgba(255, 255, 255, 0.08)", "important");
+      projectItem.style.setProperty("border-radius", "12px", "important");
+      projectItem.style.setProperty("padding", "22px", "important");
+      projectItem.style.setProperty("color", "#ffffff", "important");
     }
 
-    projectBox.style.setProperty("position", "relative", "important");
-    projectBox.style.setProperty("z-index", "2", "important");
-    projectBox.style.setProperty("margin", "25px auto 35px auto", "important");
-  }, 150);
-});
-window.addEventListener("load", () => {
-  const fixFooterAfterProjects = () => {
-    const projectSec = document.getElementById("project");
-    if (!projectSec) return;
+    const techBadges = mainProjectSection.querySelectorAll(".project-tech span");
+    techBadges.forEach((badge) => {
+      badge.style.setProperty("display", "inline-block", "important");
+      badge.style.setProperty("background", "#262626", "important");
+      badge.style.setProperty("color", "#ff7200", "important");
+      badge.style.setProperty("padding", "5px 12px", "important");
+      badge.style.setProperty("border-radius", "999px", "important");
+      badge.style.setProperty("font-size", "13px", "important");
+      badge.style.setProperty("margin", "10px 8px 14px 0", "important");
+    });
+
+    const links = mainProjectSection.querySelectorAll(".project-links a");
+    links.forEach((link, idx) => {
+      link.style.setProperty("display", "inline-block", "important");
+      link.style.setProperty("text-decoration", "none", "important");
+      link.style.setProperty("padding", "9px 16px", "important");
+      link.style.setProperty("border-radius", "6px", "important");
+      link.style.setProperty("font-weight", "600", "important");
+      link.style.setProperty("font-size", "14px", "important");
+      link.style.setProperty("margin-right", "10px", "important");
+      if (idx === 0) {
+        link.style.setProperty("background", "#ff7200", "important");
+        link.style.setProperty("color", "#ffffff", "important");
+        link.style.setProperty("border", "1px solid #ff7200", "important");
+      } else {
+        link.style.setProperty("background", "transparent", "important");
+        link.style.setProperty("color", "#ff7200", "important");
+        link.style.setProperty("border", "1px solid #ff7200", "important");
+      }
+    });
+  };
+
+  
+  const placeFooterBelowProject = () => {
+    if (!mainProjectSection) return;
 
     const candidates = Array.from(document.querySelectorAll("footer, section, div, aside"));
     const footerEl = candidates.find((el) => {
       if (el === document.body || el === document.documentElement) return false;
-      if (el === projectSec || el.contains(projectSec) || projectSec.contains(el)) return false;
+      if (el === mainProjectSection || el.contains(mainProjectSection) || mainProjectSection.contains(el)) {
+        return false;
+      }
       const text = (el.textContent || "").trim();
-      const hasFooterText = text.includes("Swapnil Portfolio") && text.includes("GitHub");
       const h = el.getBoundingClientRect().height;
-      return hasFooterText && h > 25 && h < 260;
+      return text.includes("Swapnil Portfolio") && text.includes("GitHub") && h > 25 && h < 260;
     });
 
     if (footerEl) {
-      projectSec.insertAdjacentElement("afterend", footerEl);
+      mainProjectSection.insertAdjacentElement("afterend", footerEl);
       footerEl.style.setProperty("position", "relative", "important");
       footerEl.style.setProperty("top", "auto", "important");
       footerEl.style.setProperty("bottom", "auto", "important");
@@ -531,17 +600,20 @@ window.addEventListener("load", () => {
       footerEl.style.setProperty("right", "auto", "important");
       footerEl.style.setProperty("transform", "none", "important");
       footerEl.style.setProperty("margin", "30px auto 30px auto", "important");
-      footerEl.style.setProperty("z-index", "1", "important");
+      footerEl.style.setProperty("z-index", "2", "important");
     }
-
-    projectSec.style.setProperty("position", "relative", "important");
-    projectSec.style.setProperty("top", "auto", "important");
-    projectSec.style.setProperty("transform", "none", "important");
-    projectSec.style.setProperty("margin", "25px auto 30px auto", "important");
-    projectSec.style.setProperty("z-index", "5", "important");
   };
 
-  fixFooterAfterProjects();
-  setTimeout(fixFooterAfterProjects, 200);
-  setTimeout(fixFooterAfterProjects, 800);
+  const runLayoutFix = () => {
+    hideDuplicateProjects();
+    styleMainProjectSection();
+    placeFooterBelowProject();
+  };
+
+  runLayoutFix();
+  window.addEventListener("load", () => {
+    runLayoutFix();
+    setTimeout(runLayoutFix, 200);
+    setTimeout(runLayoutFix, 800);
+  });
 });
